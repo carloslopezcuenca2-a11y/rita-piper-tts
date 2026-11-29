@@ -6,7 +6,7 @@ import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
-from piper import PiperVoice
+from piper import PiperVoice, SynthesisConfig
 
 MODEL_PATH = os.environ.get(
     "PIPER_MODEL",
