@@ -4,6 +4,7 @@ import os
 import wave
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
 
 from piper import PiperVoice
 
