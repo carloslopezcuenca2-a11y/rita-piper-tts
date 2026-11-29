@@ -72,16 +72,25 @@ class RitaHandler(BaseHTTPRequestHandler):
                 self.send_json(400, {"error": "Texto vacío o demasiado largo"})
                 return
 
+
             buffer = io.BytesIO()
-            
+
             with wave.open(buffer, "wb") as wav_file:
+                wav_file.setnchannels(1)
+                wav_file.setsampwidth(2)
+                wav_file.setframerate(voice.config.sample_rate)
+
                 voice.synthesize_wav(
                     text,
                     wav_file,
-                    syn_config=SynthesisConfig(speaker_id=SPEAKER_ID)
+                    syn_config=SynthesisConfig(speaker_id=SPEAKER_ID),
+                    set_wav_format=False
                 )
-            
+
             audio = buffer.getvalue()
+
+            if len(audio) <= 44:
+                raise RuntimeError("Piper no ha generado muestras de audio")
 
             self.send_response(200)
             self.send_header("Content-Type", "audio/wav")
@@ -96,6 +105,7 @@ class RitaHandler(BaseHTTPRequestHandler):
                 "bytes",
                 flush=True
             )
+
 
         except Exception as error:
             print("Error TTS:", str(error), flush=True)
