@@ -75,14 +75,10 @@ class RitaHandler(BaseHTTPRequestHandler):
             buffer = io.BytesIO()
             
             with wave.open(buffer, "wb") as wav_file:
-                wav_file.setnchannels(1)
-                wav_file.setsampwidth(2)
-                wav_file.setframerate(22050)
-            
-                voice.synthesize(
+                voice.synthesize_wav(
                     text,
                     wav_file,
-                    speaker_id=SPEAKER_ID
+                    syn_config=SynthesisConfig(speaker_id=SPEAKER_ID)
                 )
             
             audio = buffer.getvalue()
