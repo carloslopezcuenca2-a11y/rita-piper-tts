@@ -39,7 +39,7 @@ class RitaHandler(BaseHTTPRequestHandler):
         )
 
     def do_GET(self):
-        if self.path == "/health":
+        if urlsplit(self.path).path == "/health":
             self.send_json(200, {
                 "status": "online",
                 "assistant": "Rita",
@@ -50,7 +50,7 @@ class RitaHandler(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "Ruta no encontrada"})
 
     def do_POST(self):
-        if self.path != "/tts":
+        if urlsplit(self.path).path != "/tts":
             self.send_json(404, {"error": "Ruta no encontrada"})
             return
 
